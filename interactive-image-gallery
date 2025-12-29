@@ -1,0 +1,45 @@
+const originalText = "Survolez une image ci-dessous pour l'afficher ici";
+
+function upDate(previewPic) {
+    console.log("Événement onmouseover déclenché !");
+  
+    console.log("Alt de l'image survolée:", previewPic.alt);
+    console.log("Source de l'image survolée:", previewPic.src);
+
+    document.getElementById('image').textContent = previewPic.alt;
+  
+    document.getElementById('image').style.backgroundImage = "url('" + previewPic.src + "')";
+    
+    console.log("Arrière-plan appliqué:", "url('" + previewPic.src + "')");
+    console.log("Texte appliqué:", previewPic.alt);
+}
+
+function unDo() {
+    document.getElementById('image').style.backgroundImage = "url('')";
+    
+    document.getElementById('image').textContent = originalText;
+    
+    console.log("Réinitialisation effectuée - retour à l'état initial");
+}
+
+/*
+function upDate(previewPic) {
+    const imageDiv = document.querySelector('#image');
+    
+    console.log("Image survolée - Alt:", previewPic.alt);
+    console.log("Image survolée - Src:", previewPic.src);
+    
+    imageDiv.textContent = previewPic.alt;
+    
+    imageDiv.style.backgroundImage = `url('${previewPic.src}')`;
+    
+    imageDiv.style.backgroundSize = 'cover';
+    imageDiv.style.backgroundPosition = 'center';
+}
+
+function unDo() {
+    const imageDiv = document.querySelector('#image');
+    imageDiv.style.backgroundImage = "url('')";
+    imageDiv.textContent = originalText;
+}
+*/
